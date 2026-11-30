@@ -1,142 +1,89 @@
 # Password Strength Checker
 
-A professional, minimalistic tool designed to evaluate password strength in real time. Built as part of a cybersecurity learning series, this web app provides detailed feedback and educational insight into secure password creation. The goal is not just to generate strong passwords but to understand what makes them strong.
-
-## Project Purpose
-
-Weak passwords are still among the most common vulnerabilities exploited during cyberattacks. This tool helps users:
-
-* Understand the components of a strong password
-
-* Visually analyze password strength using real-time feedback
-
-* Generate secure passwords meeting industry-grade criteria
-
-Whether you're a developer, security analyst, or someone who reuses "password123" a little too often, this app is for you.
+A lightweight browser-based interface that evaluates a password against a set of basic composition rules and provides immediate visual feedback.
 
 ## Features
 
-* Real-time password strength analysis
+- Checks for a minimum length of eight characters.
+- Checks for uppercase and lowercase letters.
+- Checks for at least one digit.
+- Checks for at least one special character.
+- Displays a checklist and a simple strength label.
+- Provides show/hide password and clipboard-copy controls.
+- Includes a password-generation control.
+- Supports a dark-mode toggle.
 
-* Visual feedback bar (green/yellow/red)
+## Technology
 
-* Detailed checklist validation (length, character mix)
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Browser Clipboard API
 
-* Secure password generator
+## Project structure
 
-* Copy-to-clipboard functionality
+```text
+Password Checker/
+├── Assets/
+│   ├── 1.png
+│   ├── 2.png
+│   ├── 3.png
+│   ├── 4.png
+│   ├── 5.png
+│   ├── 6.png
+│   └── 7.png
+├── index.html
+├── script.js
+├── style.css
+└── README.md
+```
 
-* Dark mode and accessibility-friendly design
+## Run locally
 
-## Educational Value
+1. Clone the parent repository:
 
-Passwords are the first line of defense against unauthorized access. This project teaches:
+   ```bash
+   git clone https://github.com/LousyCake/CyberSecurity_Projects.git
+   cd CyberSecurity_Projects
+   ```
 
-* Why long, complex passwords are harder to crack
+2. Open `Password Checker/index.html` in a modern browser.
 
-* What types of characters increase password entropy
+No package manager or build process is required.
 
-* How to provide users with intuitive feedback instead of vague warnings
+## Evaluation logic
 
-This is a great beginner project to explore DOM manipulation, form validation, basic UX, and JavaScript logic while practicing secure coding concepts.
+The interface checks five conditions:
 
-## Use Cases
+| Rule | Condition |
+|---|---|
+| Length | At least 8 characters |
+| Uppercase | At least one A–Z character |
+| Lowercase | At least one a–z character |
+| Number | At least one digit |
+| Special character | At least one non-alphanumeric character |
 
-* Developers implementing a password form UI
+The application counts the conditions met and maps that count to a simple Weak, Medium, or Strong label. This is a basic educational heuristic, not a password-auditing standard or a reliable measure of entropy.
 
-* Educators teaching basic cybersecurity principles
+## Important security limitations
 
-* Job portfolios for frontend developers or cybersecurity learners
+- The current password generator uses `Math.random()`, which is not a cryptographically secure random number generator. Do not use generated values for real accounts.
+- The strength label is based only on the five visible rules. It does not check breached-password databases, common-password dictionaries, or password entropy.
+- Passwords are processed in the browser by this page; nevertheless, use sample values only when demonstrating the project.
+- Clipboard access depends on browser permissions and secure-context restrictions.
 
-## How to Use
+## Screenshots and design notes
 
-1. Clone the repository:
-  ```
-  git clone https://github.com/LousyCake/CyberSecurity_Projects.git
-  ```
-2. Navigate into the project folder:
-  ```
-  cd CyberSecurityProjects/Password Checker
-  ```
-3. Open _index.html_ in your browser.
+The `Assets/` directory contains diagrams and interface screenshots:
 
-4. Type a password to test, or generate a secure one.
+![Password evaluation flow](./Assets/1.png)
 
-## How It Works
+![Password generator logic](./Assets/3.png)
 
-**Password Rules Checked**
+![Strong password example](./Assets/7.png)
 
-* Minimum length of 8 characters
+![Weak password example](./Assets/6.png)
 
-* At least one uppercase letter
+## License
 
-* At least one lowercase letter
-
-* At least one digit
-
-* At least one special character (e.g. !@#$%^&*)
-
-A strength score is calculated based on the number of satisfied criteria. The progress bar and checklist reflect this in real time.
-
-## Generator Logic
-
-The built-in generator ensures each password contains a balanced mix of character types to meet the above criteria.
-
-
-## Visual Documentation
-
-### 🔁 Password Strength Evaluation Flowchart  
-*How the input moves through validation logic*  
-![Password Strength Evaluation Flowchart](./Assets/1.png)
-
----
-
-### 🔐 Password Entropy Comparison Chart  
-*Visualizing the strength difference between short vs complex passwords*  
-![Password Entropy Comparison Chart](./Assets/2.png)
-
----
-
-### 🧠 Password Generator Logic Tree  
-*How we build a compliant password from scratch*  
-![Password Generator Logic Tree](./Assets/3.png)
-
----
-
-### 🖼️ User Interaction Wireframe  
-*Simple annotated UI layout screenshot*  
-![UI Wireframe](./Assets/4.png)
-
----
-
-## 🖥 Screenshots
-
-### ✅ Strong Password Example  
-*Shows a password that satisfies all criteria*  
-![Strong Password Screenshot](./Assets/7.png)
-
----
-
-### ❌ Weak Password Example  
-*Password fails multiple checks, red indicators visible*  
-![Weak Password Screenshot](./Assets/6.png)
-
----
-
-### 🌗 Light Mode Toggle View  
-*Application running in Light mode with accessible contrast*  
-![Light Mode Screenshot](./Assets/5.png)
-## Technologies Used
-
-* HTML5
-
-* CSS3 with transitions and layout design
-
-* Vanilla JavaScript for logic and DOM updates
-
-## Maintainer
-
-Created and maintained by @LousyCake as part of a cybersecurity portfolio. Contributions welcome.
-
-For suggestions or questions, open an issue or reach out via GitHub Discussions.
-
+See the parent repository's [LICENSE](../LICENSE) file.

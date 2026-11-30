@@ -1,58 +1,77 @@
-# CyberSecurity Projects 🔐
+# Cybersecurity Projects
 
-A curated collection of beginner-to-intermediate cybersecurity projects designed to showcase **practical security skills, system hardening, governance concepts, and defensive techniques** used in real-world environments.
+A collection of small applications and written security studies covering password hygiene, security governance, endpoint hardening, application security, and network security concepts.
 
-These projects focus on hands-on learning, documentation, and security analysis rather than theory alone.
+The repository is organized as an educational portfolio. Each project folder contains its own source files, supporting material, or report.
 
----
+## Repository contents
 
-## 📁 Projects Included
+### 1. Password Strength Checker
 
-### 🔹 Password Strength Checker
-A professional, minimal web application used to evaluate password strength, generate secure passwords, and educate users on best password practices.
+A browser-based password evaluation interface built with HTML, CSS, and JavaScript.
 
-**Includes:**
-- Real-time password validation  
-- Secure password generator  
-- Dark mode interface  
-- UI diagrams and design documentation  
+**Current functionality**
+- Checks password length and character-class requirements.
+- Displays a checklist and a simple strength indicator.
+- Includes a password-generation control.
+- Supports show/hide password, clipboard copy, and a dark-mode toggle.
 
-📂 Folder: `Password Checker`
+**Implementation note:** the current generator uses JavaScript's `Math.random()`. It is a demonstration feature and must not be treated as a cryptographically secure password generator.
 
----
+[Open the project](./Password%20Checker/)
 
-### 🔹 Security Governance and Hardening
-A comprehensive collection of security assessment and hardening documents focused on governance, compliance, and system protection.
+### 2. Security Governance and Hardening
 
-This project demonstrates how security controls are evaluated, documented, and justified in enterprise environments.
+A set of written security studies covering:
 
-**Includes:**
-- Application security assessment  
-- Data security governance and regulatory compliance  
-- Endpoint security hardening and audit review  
-- Network security architecture and SIEM concepts  
-- Backup, encryption, and recovery considerations  
+- Application security assessment.
+- Data security governance and compliance concepts.
+- Endpoint security hardening.
+- Network security architecture and SIEM concepts.
 
-📂 Folder: `Security-Governance-and-Hardening`
+These are educational reports and design/assessment exercises. They should not be interpreted as evidence of an independent enterprise audit or production deployment.
 
-Each document includes explanations, screenshots, and structured analysis to demonstrate real-world security practices.
+[Open the documentation](./Security-Governance-and-Hardening/)
 
----
+## Repository structure
 
-## 🧠 Purpose
+```text
+CyberSecurity_Projects/
+├── Password Checker/
+│   ├── Assets/
+│   ├── index.html
+│   ├── script.js
+│   ├── style.css
+│   └── README.md
+├── Security-Governance-and-Hardening/
+│   ├── Application_Security_Assessment.pdf
+│   ├── Data_Security_Governance_and_Compliance_Report.pdf
+│   ├── Endpoint_Security_Hardening_Report.pdf
+│   ├── Network_Security_Architecture_and_SIEM_Implementation.pdf
+│   └── README.md
+├── LICENSE
+└── README.md
+```
 
-These projects were created to:
+## Run the Password Strength Checker
 
-- Practice secure coding and defensive security concepts  
-- Understand governance, risk, and compliance (GRC) fundamentals  
-- Explore endpoint and network hardening techniques  
-- Learn monitoring, auditing, and logging concepts  
-- Build a strong, portfolio-ready cybersecurity foundation  
+No build step or package installation is required.
 
-Each project folder contains its own `README.md` with detailed explanations.
+1. Clone the repository:
 
----
+   ```bash
+   git clone https://github.com/LousyCake/CyberSecurity_Projects.git
+   cd CyberSecurity_Projects
+   ```
 
-## 📜 License
+2. Open `Password Checker/index.html` in a modern browser.
 
-MIT — free to use, learn from, and share.
+3. Enter a sample password to view the checklist and strength indicator. Do not enter a real password used for any account.
+
+## Scope and responsible use
+
+The reports and application are provided for learning and demonstration. They do not replace a professional security assessment, formal compliance review, or production-grade password-management solution.
+
+## License
+
+See [LICENSE](./LICENSE) for the repository license.
